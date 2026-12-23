@@ -58,8 +58,9 @@
   [contenteditable="true"] { outline: 1px dashed var(--red2); background: rgba(185,28,28,0.15); border-radius: 4px; padding: 2px 4px; }
   textarea { width: 100%; min-height: 80px; background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: inherit; font-size: 14px; }
   .secret-box { background: #1f1215; border: 1px dashed var(--red); border-radius: 8px; padding: 10px; margin-top: 8px; }
-  input.code-in, select.code-sel { background: var(--card2); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 8px; font-size: 14px; }
-  .lock-screen { max-width: 420px; margin: 40px auto; text-align: center; }
+  input.code-in, select.code-sel { background: var(--card2); border: 1px solid var(--border); color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 14px; }
+  .lock-screen { max-width: 420px; margin: 24px auto; text-align: center; }
+  .err-txt { color: var(--red2); font-size: 13px; margin-top: 8px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -80,10 +81,12 @@
 
 <script id="initial-data" type="application/json">{"title": "Пепел Кровавого Собора", "heroes": [{"id": "h1", "name": "Каин «Пепельный»", "raceClass": "Человек • Воин 1 ур.", "ac": 17, "init": "+2", "speed": "30 фт.", "hp": 12, "maxHp": 12, "stats": {"СИЛ": "16 (+3)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "10 (0)", "МДР": "12 (+1)", "ХАР": "8 (-1)"}, "saves": "СИЛ +5, ТЕЛ +4 • Атлетика +5, Внимательность +3, Запугивание +1", "abilities": [{"name": "Зубчатый тесак", "meta": "+5 • 1d8 + 5 рубящего (Дуэлянт)", "desc": "Клинок с зазубринами."}, {"name": "Кремнёвый пистоль", "meta": "+4 • 1d10 + 2 колющего (30/90 фт.)", "desc": "Перезарядка 1 действие."}, {"name": "Второе дыхание", "meta": "Бонус. действие • 1 / кор. отдых", "desc": "Лечение 1d10 + 1 хитов."}], "resources": [{"name": "Второе дыхание", "cur": 1, "max": 1, "rest": "short"}], "coins": {"zm": 12, "sm": 5}, "items": [{"name": "Кольчуга и щит", "qty": 1, "desc": "КД 17."}, {"name": "Тесак, пистоль, 10 пуль", "qty": 1, "desc": "Снаряжение охотника."}, {"name": "Зелье лечения", "qty": 1, "desc": "2d4 + 2 хитов."}], "secret": "Ты бывший палач Собора. Твой наставник Инквизитор Малгор ушёл в крипту с Реликвией Крови — добей его до рассвета."}, {"id": "h2", "name": "Сестра Изольда", "raceClass": "Дампир • Жрец Смерти 1 ур.", "ac": 16, "init": "+1", "speed": "35 фт.", "hp": 10, "maxHp": 10, "stats": {"СИЛ": "10 (0)", "ЛОВ": "13 (+1)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "16 (+3)", "ХАР": "10 (0)"}, "saves": "МДР +5, ХАР +2 • Религия +3, Медицина +5, Проницательность +5", "abilities": [{"name": "Погребальный звон", "meta": "Сл 13 МДР • 1d8 / 1d12 некротики", "desc": "Жнец: бьёт по 2 целям рядом в 5 фт."}, {"name": "Заклинания (Сл 13, +5)", "meta": "2 ячейки / долг. отдых", "desc": "Нанесение ран (3d10), Лечащее слово (1d4+3), Порча, Щит веры."}, {"name": "Вампирический укус", "meta": "+4 • 1d4 + 2 (2 / долг. отдых)", "desc": "Лечит на нанесённый урон."}], "resources": [{"name": "Ячейки 1 круга", "cur": 2, "max": 2, "rest": "long"}, {"name": "Укус дампира", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 15, "sm": 0}, "items": [{"name": "Чешуйчатый доспех и щит", "qty": 1, "desc": "КД 16."}, {"name": "Серебряное кадило-булава", "qty": 1, "desc": "+2, 1d6 дробящего."}, {"name": "Святая вода", "qty": 1, "desc": "2d6 излучения нежити."}], "secret": "Кровь густеет от проклятия Собора. Только Чаша Пепла в крипте остановит превращение в упыря."}, {"id": "h3", "name": "Ворн «Чумной Клюв»", "raceClass": "Кенку • Плут 1 ур.", "ac": 14, "init": "+3", "speed": "30 фт.", "hp": 9, "maxHp": 9, "stats": {"СИЛ": "8 (-1)", "ЛОВ": "16 (+3)", "ТЕЛ": "12 (+1)", "ИНТ": "14 (+2)", "МДР": "13 (+1)", "ХАР": "10 (0)"}, "saves": "ЛОВ +5, ИНТ +4 • Скрытность +7, Воров. инструменты +7, Расследование +4", "abilities": [{"name": "Хирургический стилет", "meta": "+5 • 1d4 + 3 + 1d6 Скрытая", "desc": "Фехтовальное, лёгкое."}, {"name": "Ручной арбалет", "meta": "+5 • 1d6 + 3 + 1d6 Скрытая", "desc": "30/120 фт."}, {"name": "Подражание голосам", "meta": "Пассивно", "desc": "Копирует любой голос (Проницательность Сл 13)."}], "resources": [{"name": "Дымовая шашка", "cur": 1, "max": 1, "rest": "long"}], "coins": {"zm": 20, "sm": 8}, "items": [{"name": "Кожаный доспех и маска", "qty": 1, "desc": "КД 14."}, {"name": "Воровские инструменты", "qty": 1, "desc": "+7 на взлом."}, {"name": "Слабый яд", "qty": 1, "desc": "+1d4 ядом на 1 минуту."}], "secret": "Ты продал карту тайного хода банде «Красных Масок». Найди их главаря в крипте и выкупи свою расписку."}, {"id": "h4", "name": "Алистер Пеплоуст", "raceClass": "Тифлинг • Колдун (Нежить) 1 ур.", "ac": 13, "init": "+2", "speed": "30 фт.", "hp": 10, "maxHp": 10, "stats": {"СИЛ": "8 (-1)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "10 (0)", "ХАР": "16 (+3)"}, "saves": "МДР +2, ХАР +5 • Магия +3, Обман +5, История +3", "abilities": [{"name": "Мистический заряд", "meta": "+5 • 1d10 силового поля", "desc": "120 фт."}, {"name": "Ледяное прикосновение", "meta": "+5 • 1d8 некротики", "desc": "Блокирует лечение до след. хода."}, {"name": "Облик Ужаса", "meta": "Бонус. действие • 2 / долг. отдых", "desc": "+1d10+1 врем. хитов, пугает при попадании (Сл 13 МДР)."}, {"name": "Магия договора (Сл 13, +5)", "meta": "1 ячейка / кор. отдых", "desc": "Сглаз (+1d6 некротики), Доспех Агатиса (5 врем. хитов и 5 холода)."}], "resources": [{"name": "Ячейка договора", "cur": 1, "max": 1, "rest": "short"}, {"name": "Облик Ужаса", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 10, "sm": 4}, "items": [{"name": "Клёпаный кожаный доспех", "qty": 1, "desc": "КД 13."}, {"name": "Костяной жезл", "qty": 1, "desc": "Фокусировка."}, {"name": "Фолиант печатей", "qty": 1, "desc": "Книга покровителя."}], "secret": "Твой покровитель велел потушить три жаровни с Ладаном Крови в Соборе, чтобы ослабить печать его темницы."}], "scenes": [{"title": "Сцена 1. Врата Кровавого Собора", "read": "«Багровый туман стелется по плитам Старого Ярнама. Капитан стражи бросает к вашим ногам ключ: \"Инквизитор Малгор заперся в Соборе три дня назад, и из-под решёток пошла чёрная кровь. Принесёте его серебряный перстень — получите по 100 золотых и пропуск из карантина\"».", "notes": "• Каин узнаёт герб ордена.\n• Внимательность Сл 11: дверь заперли изнутри после входа Малгора.\n• Боковая калитка: Взлом Сл 12."}, {"title": "Сцена 2. Неф Застывших Молитв", "read": "«Внутри пахнет ладаном и железом. В центре зала горит первая бронзовая жаровня с алым пламенем. Когда дверь захлопывается, две фигуры в саванах на скамьях с хрустом встают».", "notes": "• Первая жаровня для тайны Алистера.\n• Ловушка перед алтарём (Расследование Сл 12): Спасбросок Ловкости Сл 12 или 1d6 колющего урона.\n• Сундук ризницы (Взлом Сл 13): 2 зелья лечения."}, {"title": "Сцена 3. Капелла Пепла", "read": "«Винтовая лестница ведёт в крипту, где горят ещё две алые жаровни, а у саркофага стоит обезумевший Инквизитор Малгор в окровавленной рясе».", "notes": "• Переговоры (Религия/Убеждение Сл 14): Малгор предупреждает о твари в саркофаге.\n• Если погасить все 3 жаровни, Алистер получает вдохновение."}, {"title": "Сцена 4. Кровавый Палач (Босс)", "read": "«Кровь из сосудов стекает в трещины саркофага. Крышка раскалывается, и из пепла поднимается когтистая тварь в остатках инквизиторской мантии».", "notes": "• Колонны дают +2 к КД.\n• Опрокинуть жаровню (Атлетика Сл 12): 1d8 огня по боссу.\n• Лут: Перстень Малгора, Чаша Пепла, Зубчатый клинок +1."}], "enemies": [{"id": "e1", "name": "Пепельный мертвец #1", "ac": 11, "hp": 13, "maxHp": 13, "stats": "Сил 13, Лов 8, Тел 14", "attacks": "Колун: +3, 1d6+1. Стойкость нежити Сл 5+урон.", "notes": "Сцена 2."}, {"id": "e2", "name": "Пепельный мертвец #2", "ac": 11, "hp": 13, "maxHp": 13, "stats": "Сил 13, Лов 8, Тел 14", "attacks": "Колун: +3, 1d6+1. Стойкость нежити Сл 5+урон.", "notes": "Сцена 2."}, {"id": "e3", "name": "Гончая Кровавого Тумана", "ac": 13, "hp": 11, "maxHp": 11, "stats": "Сил 12, Лов 15, Тел 12", "attacks": "Укус: +4, 1d6+2 (преимущество по раненым).", "notes": "Сцена 2–3."}, {"id": "e4", "name": "Инквизитор Малгор", "ac": 14, "hp": 19, "maxHp": 19, "stats": "Сил 14, Лов 12, Мдр 14", "attacks": "Молот: +4, 1d8+2. Нанесение ран: +4, 2d10 некротики.", "notes": "Сцена 3."}, {"id": "e5", "name": "БОСС: Кровавый Палач", "ac": 14, "hp": 38, "maxHp": 38, "stats": "Сил 16, Лов 14, Тел 15 • Уязвим к огню и излучению", "attacks": "2 когтя: +5, 1d6+3. Вопль (5-6): Сл 12 МДР или испуг.", "notes": "Сцена 4."}], "loot": [{"name": "Перстень Инквизитора", "meta": "Квест • 100 зм", "desc": "Награда у капитана стражи."}, {"name": "Чаша Пепла", "meta": "Реликвия • Сцена 4", "desc": "Исцеляет Изольду; 1/день Лечение ран (1d8+3)."}, {"name": "Расписка «Красных Масок»", "meta": "Сцена 3", "desc": "Снимает долг с Ворна."}, {"name": "Зубчатый клинок +1", "meta": "Оружие • Сцена 4", "desc": "+1 к атаке/урону, +1d4 огнём с маслом."}], "gmNotes": ""}</script>
 <script>
-const SKEY = "blood_cathedral_v4";
+// Фиксированный пароль стола Мастера (вшит прямо в файл, работает на любом устройстве и браузере!)
+const GM_MASTER_PASS = "6660";
+const SKEY = "blood_cathedral_v6";
 let state = JSON.parse(document.getElementById("initial-data").textContent);
 
-let editMode = false, currentTab = "scenes", role = "locked", heroIdx = 0, roomCode = "", gmPin = "";
+let editMode = false, currentTab = "scenes", role = "locked", heroIdx = 0, roomCode = "", loginErr = "";
 let ws = null, reconnectTimer = null, pingTimer = null;
 
 function getStorageKey() {
@@ -108,9 +111,9 @@ function initParams() {
   const p = new URLSearchParams(location.search);
   const r = p.get("room");
   const h = p.get("hero");
-  const urlPin = p.get("pin");
 
   if (r && h !== null) {
+    // Открыто по QR-коду игрока: пароль не нужен, доступ только к своему герою (только просмотр)
     role = "player";
     roomCode = r.toUpperCase();
     heroIdx = Math.max(0, Math.min(state.heroes.length - 1, parseInt(h, 10) || 0));
@@ -119,50 +122,52 @@ function initParams() {
     return;
   }
 
-  let savedRoom = localStorage.getItem(SKEY + "_gm_room");
-  let savedPin = localStorage.getItem(SKEY + "_gm_pin");
-
-  if (savedRoom && savedPin && (!urlPin || urlPin === savedPin)) {
+  // Если Мастер уже входил с этого телефона ранее
+  if (localStorage.getItem(SKEY + "_gm_auth") === GM_MASTER_PASS) {
     role = "gm";
+    currentTab = "scenes";
+    let savedRoom = localStorage.getItem(SKEY + "_gm_room");
+    if (!savedRoom) {
+      savedRoom = Math.random().toString(36).substring(2, 6).toUpperCase();
+      localStorage.setItem(SKEY + "_gm_room", savedRoom);
+    }
     roomCode = savedRoom;
-    gmPin = savedPin;
     loadLocalForContext();
   } else {
+    // Любой посторонний/игрок, открывший корневую ссылку без ?room&hero, упирается в запрос пароля
     role = "locked";
     if (r) roomCode = r.toUpperCase();
   }
 }
 
-function createGmSession() {
-  const pinInput = document.getElementById("newGmPin");
-  const pin = (pinInput && pinInput.value.trim()) ? pinInput.value.trim() : String(Math.floor(1000 + Math.random() * 9000));
-  roomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
-  gmPin = pin;
-  role = "gm";
-  currentTab = "scenes";
-  localStorage.setItem(SKEY + "_gm_room", roomCode);
-  localStorage.setItem(SKEY + "_gm_pin", gmPin);
-  loadLocalForContext();
-  render();
-  connectBroker();
-}
-
-function unlockGmSession() {
-  const pinInput = document.getElementById("unlockPin");
-  const savedPin = localStorage.getItem(SKEY + "_gm_pin");
-  const savedRoom = localStorage.getItem(SKEY + "_gm_room");
-  if (!pinInput || !pinInput.value.trim()) return;
-  if (savedPin && pinInput.value.trim() === savedPin) {
-    role = "gm";
+function submitGmPass() {
+  const inp = document.getElementById("gmPassInput");
+  const val = inp ? inp.value.trim() : "";
+  if (val === GM_MASTER_PASS) {
+    loginErr = "";
+    localStorage.setItem(SKEY + "_gm_auth", GM_MASTER_PASS);
+    let savedRoom = localStorage.getItem(SKEY + "_gm_room");
+    if (!savedRoom) {
+      savedRoom = Math.random().toString(36).substring(2, 6).toUpperCase();
+      localStorage.setItem(SKEY + "_gm_room", savedRoom);
+    }
     roomCode = savedRoom;
-    gmPin = savedPin;
+    role = "gm";
     currentTab = "scenes";
     loadLocalForContext();
     render();
     connectBroker();
   } else {
-    alert("Неверный PIN-код Мастера.");
+    loginErr = "Неверный пароль Мастера!";
+    render();
   }
+}
+
+function lockGmSession() {
+  localStorage.removeItem(SKEY + "_gm_auth");
+  if (ws) { try { ws.close(); } catch(e) {} }
+  role = "locked";
+  render();
 }
 
 function setStatus(txt, cls) {
@@ -415,11 +420,11 @@ function renderNav() {
     return;
   }
   if (role === "player") {
-    // У игрока отключены любые кнопки редактирования и сохранения; остаётся только кнопка принудительной синхронизации
     hdrBtns.style.display = "flex";
     hdrBtns.innerHTML = `<button class="sm" onclick="if(ws)ws.close();connectBroker()">Обновить</button>`;
   } else {
     hdrBtns.style.display = "flex";
+    hdrBtns.innerHTML = `<button id="editBtn" class="${editMode ? 'active-edit' : ''}" onclick="toggleEdit()">${editMode ? 'Готово' : 'Правка'}</button><button class="primary" onclick="saveToFile()">В файл</button><button class="sm" onclick="lockGmSession()" title="Заблокировать">🔒</button>`;
   }
 
   const tabs = role === "gm"
@@ -510,35 +515,26 @@ function render() {
   main.innerHTML = "";
 
   if (role === "locked") {
-    setStatus("Требуется авторизация", "warn");
-    const hasSavedGm = !!localStorage.getItem(SKEY + "_gm_pin");
+    setStatus("Вход заблокирован", "warn");
     const opts = state.heroes.map((h, i) => `<option value="${i}">${h.name}</option>`).join("");
     main.innerHTML = `
       <div class="lock-screen">
         <div class="card boss">
-          <h2 class="card-title" style="margin-bottom:6px;">Стол Мастера защищён</h2>
-          <p class="notes" style="margin-bottom:12px;">Игрокам доступ к сюжету, боссам и изменению характеристик закрыт.</p>
-          ${hasSavedGm ? `
-            <div style="margin-bottom:14px;">
-              <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Введите ваш PIN Мастера:</div>
-              <input class="code-in" id="unlockPin" type="password" placeholder="PIN" style="width:120px;text-align:center;">
-              <button class="primary" onclick="unlockGmSession()">Войти как Мастер</button>
-            </div>
-          ` : `
-            <div style="margin-bottom:14px;">
-              <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Вы Мастер? Придумайте PIN-код (4 цифры) для защиты стола:</div>
-              <input class="code-in" id="newGmPin" type="number" placeholder="Напр. 1488" style="width:130px;text-align:center;">
-              <button class="primary" onclick="createGmSession()">Создать стол Мастера</button>
-            </div>
-          `}
+          <h2 class="card-title" style="margin-bottom:6px;">Вход для Мастера</h2>
+          <p class="notes" style="margin-bottom:12px;">Введите пароль Мастера, чтобы открыть сценарий, боссов и управление героями.</p>
+          <div style="display:flex;gap:8px;justify-content:center;align-items:center;">
+            <input class="code-in" id="gmPassInput" type="password" inputmode="numeric" placeholder="Пароль" style="width:130px;text-align:center;" onkeydown="if(event.key==='Enter')submitGmPass()">
+            <button class="primary" onclick="submitGmPass()">Войти</button>
+          </div>
+          ${loginErr ? `<div class="err-txt">${loginErr}</div>` : ``}
         </div>
         <div class="card">
-          <h2 class="card-title" style="font-size:15px;margin-bottom:6px;">Вход для Игрока</h2>
-          <p class="notes" style="margin-bottom:10px;">Отсканируйте свой персональный QR-код с экрана Мастера или введите код комнаты вручную:</p>
+          <h2 class="card-title" style="font-size:15px;margin-bottom:6px;">Вход для Игрока (Только просмотр)</h2>
+          <p class="notes" style="margin-bottom:10px;">Отсканируйте свой персональный QR-код с экрана Мастера или введите код комнаты:</p>
           <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
-            <input class="code-in" id="jCode" placeholder="Код комнаты" value="${roomCode}" maxlength="6" style="width:120px;text-align:center;">
+            <input class="code-in" id="jCode" placeholder="Код" value="${roomCode}" maxlength="6" style="width:95px;text-align:center;">
             <select class="code-sel" id="jHero">${opts}</select>
-            <button class="primary" onclick="joinAsPlayerManual()">Войти</button>
+            <button onclick="joinAsPlayerManual()">Открыть героя</button>
           </div>
         </div>
       </div>
@@ -603,8 +599,8 @@ function render() {
     rc.innerHTML = `
       <div class="card-hdr">
         <div>
-          <h2 class="card-title">Комната: <span style="color:var(--red2)">${roomCode}</span> • PIN Мастера: <span style="color:#fff">${gmPin}</span></h2>
-          <div class="sub-desc">Игроки видят своего героя в режиме «Только просмотр» — менять ХП, ресурсы и вещи может только Мастер.</div>
+          <h2 class="card-title">Комната: <span style="color:var(--red2)">${roomCode}</span> • Пароль Мастера: <span style="color:#fff">${GM_MASTER_PASS}</span></h2>
+          <div class="sub-desc">Игроки по QR-коду сразу открывают своего героя (только просмотр), а стол Мастера закрыт паролем <b>${GM_MASTER_PASS}</b>.</div>
         </div>
         <button class="sm" onclick="newRoom()">Новый код</button>
       </div>`;
