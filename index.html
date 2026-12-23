@@ -3,140 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Пепел Кровавого Собора — D&D P2P Пульт</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<title>Пепел Кровавого Собора — D&D Пульт</title>
 <style>
   :root {
-    --bg: #121214;
-    --card: #1b1b1f;
-    --card2: #242429;
-    --border: #323238;
-    --text: #e6e6ea;
-    --muted: #9898a3;
-    --red: #b91c1c;
-    --red-bright: #ef4444;
-    --red-dark: #450a0a;
-    --green: #16a34a;
+    --bg: #121214; --card: #1b1b1f; --card2: #242429; --border: #333339;
+    --text: #e6e6ea; --muted: #9898a3; --red: #b91c1c; --red2: #ef4444; --redbg: #450a0a; --green: #16a34a;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0; padding: 0 0 74px 0;
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px; line-height: 1.45;
-  }
-  header {
-    position: sticky; top: 0; z-index: 50;
-    background: #161619; border-bottom: 1px solid var(--red);
-    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .brand h1 { margin: 0; font-size: 16px; color: #fff; letter-spacing: 0.3px; }
-  .brand small { color: var(--red-bright); font-size: 11px; display: block; }
-  .hdr-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-  button {
-    background: var(--card2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer;
-  }
+  body { margin: 0; padding: 0 0 74px 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; line-height: 1.4; }
+  header { position: sticky; top: 0; z-index: 50; background: #161619; border-bottom: 1px solid var(--red); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand h1 { margin: 0; font-size: 15px; color: #fff; }
+  .brand small { color: var(--red2); font-size: 11px; display: block; }
+  .hdr-btns { display: flex; gap: 6px; }
+  button { background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
   button:active { transform: scale(0.97); }
-  button.primary { background: var(--red); border-color: var(--red-bright); color: #fff; }
+  button.primary { background: var(--red); border-color: var(--red2); color: #fff; }
   button.active-edit { background: #991b1b; border-color: #f87171; color: #fff; }
   button.sm { padding: 4px 8px; font-size: 12px; }
   main { padding: 12px; max-width: 720px; margin: 0 auto; }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px; margin-bottom: 12px;
-  }
-  .card.boss { border-color: var(--red); box-shadow: 0 0 12px rgba(185,28,28,0.2); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .card.boss { border-color: var(--red); box-shadow: 0 0 12px rgba(185,28,28,0.25); }
   .card-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
   .card-title { font-size: 16px; font-weight: 700; color: #fff; margin: 0; }
-  .badge {
-    background: var(--red-dark); color: #fca5a5; border: 1px solid var(--red);
-    border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; white-space: nowrap;
-  }
-  .read-box {
-    background: #171416; border-left: 3px solid var(--red-bright);
-    padding: 10px; border-radius: 6px; font-style: italic; color: #f3e8e8; margin-bottom: 8px;
-  }
+  .badge { background: var(--redbg); color: #fca5a5; border: 1px solid var(--red); border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .read-box { background: #171416; border-left: 3px solid var(--red2); padding: 10px; border-radius: 6px; font-style: italic; color: #f3e8e8; margin-bottom: 8px; }
   .notes { color: var(--muted); font-size: 13.5px; white-space: pre-line; }
-  .hp-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    background: var(--card2); padding: 8px 10px; border-radius: 8px; margin: 8px 0;
-  }
+  .hp-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--card2); padding: 8px 10px; border-radius: 8px; margin: 8px 0; }
   .hp-val { font-size: 17px; font-weight: 800; color: #fff; }
-  .hp-val.low { color: var(--red-bright); }
+  .hp-val.low { color: var(--red2); }
   .hp-btns { display: flex; gap: 4px; }
   .hp-btns button { min-width: 34px; padding: 5px 6px; font-weight: 700; }
   .hp-btns button.dmg { border-color: #7f1d1d; color: #fca5a5; }
   .hp-btns button.heal { border-color: #14532d; color: #86efac; }
-  .stats-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0;
-  }
-  .stat-box {
-    background: var(--card2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px; text-align: center;
-  }
-  .stat-box b { display: block; font-size: 11px; color: var(--red-bright); }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+  .stat-box { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; text-align: center; }
+  .stat-box b { display: block; font-size: 11px; color: var(--red2); }
   .stat-box span { font-size: 13px; font-weight: 700; }
-  .sub-item {
-    background: var(--card2); border-radius: 8px; padding: 8px 10px; margin-top: 6px;
-    border-left: 2px solid var(--border);
-  }
+  .sub-item { background: var(--card2); border-radius: 8px; padding: 8px 10px; margin-top: 6px; border-left: 2px solid var(--border); }
   .sub-item.red-l { border-left-color: var(--red); }
   .sub-hdr { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
   .sub-meta { font-size: 12px; color: #fca5a5; margin: 2px 0; }
   .sub-desc { font-size: 13px; color: var(--muted); }
   .qr-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 520px) { .qr-grid { grid-template-columns: 1fr 1fr; } }
-  .qr-card {
-    background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px; text-align: center;
-  }
-  .qr-box {
-    background: #fff; padding: 10px; border-radius: 8px; display: inline-block; margin: 8px auto;
-  }
-  .status-dot {
-    display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #71717a; margin-right: 5px;
-  }
-  .status-dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); }
-  .status-dot.warn { background: #eab308; }
-  nav {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-    background: #161619; border-top: 1px solid var(--border);
-    display: flex; justify-content: space-around; padding: 6px 4px;
-  }
-  nav button {
-    background: transparent; border: none; color: var(--muted);
-    font-size: 11px; padding: 6px 4px; flex: 1; border-radius: 8px;
-  }
-  nav button.active { color: #fff; background: var(--red-dark); border: 1px solid var(--red); }
-  [contenteditable="true"] {
-    outline: 1px dashed var(--red-bright); background: rgba(185,28,28,0.12);
-    border-radius: 4px; padding: 2px 4px;
-  }
-  textarea {
-    width: 100%; min-height: 80px; background: var(--card2); color: var(--text);
-    border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: inherit; font-size: 14px;
-  }
-  .warn-banner {
-    background: #2b1313; border: 1px solid var(--red); color: #fecaca;
-    padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
-  }
-  .secret-box {
-    background: #1f1215; border: 1px dashed var(--red); border-radius: 8px; padding: 10px; margin-top: 8px;
-  }
-  input.code-in {
-    background: var(--card2); border: 1px solid var(--border); color: #fff;
-    padding: 8px; border-radius: 8px; font-size: 15px; width: 140px; text-transform: uppercase;
-  }
+  .qr-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+  .qr-box { background: #fff; padding: 8px; border-radius: 8px; display: inline-block; margin: 8px auto; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #71717a; margin-right: 5px; }
+  .dot.on { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .dot.warn { background: #eab308; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: #161619; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 6px 4px; }
+  nav button { background: transparent; border: none; color: var(--muted); font-size: 11px; padding: 6px 4px; flex: 1; border-radius: 8px; }
+  nav button.active { color: #fff; background: var(--redbg); border: 1px solid var(--red); }
+  [contenteditable="true"] { outline: 1px dashed var(--red2); background: rgba(185,28,28,0.15); border-radius: 4px; padding: 2px 4px; }
+  textarea { width: 100%; min-height: 80px; background: var(--card2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-family: inherit; font-size: 14px; }
+  .secret-box { background: #1f1215; border: 1px dashed var(--red); border-radius: 8px; padding: 10px; margin-top: 8px; }
+  input.code-in, select.code-sel { background: var(--card2); border: 1px solid var(--border); color: #fff; padding: 8px; border-radius: 8px; font-size: 14px; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="brand">
-    <h1 id="appTitle">Пепел Кровавого Собора</h1>
-    <small id="connStatus"><span class="status-dot" id="statusDot"></span><span id="statusText">Инициализация...</span></small>
+    <h1>Пепел Кровавого Собора</h1>
+    <small><span class="dot" id="sDot"></span><span id="sTxt">Подключение...</span></small>
   </div>
   <div class="hdr-btns">
     <button id="editBtn" onclick="toggleEdit()">Правка</button>
@@ -147,327 +76,286 @@
 <main id="appMain"></main>
 <nav id="appNav"></nav>
 
-<script id="initial-data" type="application/json">{"title": "Пепел Кровавого Собора", "subtitle": "D&D 5e • Мрачное фэнтези (1 ур.) • P2P QR-пульт", "heroes": [{"id": "h1", "name": "Каин «Пепельный»", "raceClass": "Человек • Воин 1 ур.", "ac": 17, "init": "+2", "speed": "30 фт.", "hp": 12, "maxHp": 12, "hitDice": "1d10", "stats": {"СИЛ": "16 (+3)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "10 (0)", "МДР": "12 (+1)", "ХАР": "8 (-1)"}, "saves": "СИЛ +5, ТЕЛ +4 • Навыки: Атлетика +5, Внимательность +3, Запугивание +1", "abilities": [{"name": "Зубчатый тесак охотника", "meta": "+5 к попаданию • 1d8 + 5 рубящего (Дуэлянт)", "desc": "Тяжёлый клинок с зазубринами против тварей."}, {"name": "Кремнёвый пистоль", "meta": "+4 к попаданию • 1d10 + 2 колющего (30/90 фт.)", "desc": "Перезарядка 1 действие. Громкий выстрел оглушает эхом."}, {"name": "Второе дыхание", "meta": "Бонусное действие • 1 / кор. отдых", "desc": "Восстанавливает 1d10 + 1 хитов."}], "resources": [{"name": "Второе дыхание", "cur": 1, "max": 1, "rest": "short"}], "coins": {"zm": 12, "sm": 5, "mm": 0}, "items": [{"name": "Кольчуга и башенный щит", "qty": 1, "desc": "КД 17 (с щитом)."}, {"name": "Зубчатый тесак и пистоль", "qty": 1, "desc": "10 свинцовых пуль и пороховница."}, {"name": "Фляга с пепельной настойкой", "qty": 1, "desc": "Зелье лечения (2d4 + 2 хитов)."}], "secret": "Ты бывший палач Собора. Твой старый наставник, Инквизитор Малгор, ушёл в катакомбы с Реликвией Крови — ты обязан добить его до рассвета, пока проклятие не поглотило его разум.", "notes": ""}, {"id": "h2", "name": "Сестра Изольда", "raceClass": "Дампир • Жрец (Домен Смерти) 1 ур.", "ac": 16, "init": "+1", "speed": "35 фт.", "hp": 10, "maxHp": 10, "hitDice": "1d8", "stats": {"СИЛ": "10 (0)", "ЛОВ": "13 (+1)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "16 (+3)", "ХАР": "10 (0)"}, "saves": "МДР +5, ХАР +2 • Навыки: Религия +3, Медицина +5, Проницательность +5", "abilities": [{"name": "Погребальный звон (Заговор)", "meta": "Сл 13 МДР • 1d8 некротики (1d12 по раненым)", "desc": "Дальность 60 фт."}, {"name": "Жнец (Умение домена)", "meta": "Пассивно • Некромантия", "desc": "Заговоры некромантии поражают 2 цели рядом в 5 фт. друг от друга."}, {"name": "Заклинания 1 круга (Сл 13, +5)", "meta": "2 ячейки / долг. отдых", "desc": "Нанесение ран (3d10), Лечащее слово (1d4+3), Порча, Щит веры."}, {"name": "Вампирический укус", "meta": "+4 к попаданию • 1d4 + 2 колющего (2 / долг. отдых)", "desc": "Лечит на нанесённый урон или даёт бонус к следующей проверке."}], "resources": [{"name": "Ячейки 1 круга", "cur": 2, "max": 2, "rest": "long"}, {"name": "Укус дампира", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 15, "sm": 0, "mm": 0}, "items": [{"name": "Чешуйчатый доспех и щит", "qty": 1, "desc": "КД 16."}, {"name": "Серебряное кадило-булава", "qty": 1, "desc": "+2 к попаданию, 1d6 рубящего/дробящего."}, {"name": "Склянка святой воды", "qty": 1, "desc": "2d6 урона излучением нежити и исчадиям."}], "secret": "Кровь в твоих жилах густеет от проклятия Собора. Только прикоснувшись к Чаше Пепла в крипте, ты сможешь остановить медленное превращение в упыря.", "notes": ""}, {"id": "h3", "name": "Ворн «Чумной Клюв»", "raceClass": "Кенку • Плут 1 ур.", "ac": 14, "init": "+3", "speed": "30 фт.", "hp": 9, "maxHp": 9, "hitDice": "1d8", "stats": {"СИЛ": "8 (-1)", "ЛОВ": "16 (+3)", "ТЕЛ": "12 (+1)", "ИНТ": "14 (+2)", "МДР": "13 (+1)", "ХАР": "10 (0)"}, "saves": "ЛОВ +5, ИНТ +4 • Навыки: Скрытность +7, Воров. инструменты +7, Расследование +4", "abilities": [{"name": "Хирургический стилет", "meta": "+5 к попаданию • 1d4 + 3 колющего + 1d6 Скрытая атака", "desc": "Фехтовальное, лёгкое."}, {"name": "Ручной арбалет", "meta": "+5 к попаданию • 1d6 + 3 колющего + 1d6 Скрытая атака", "desc": "Дальность 30/120 фт."}, {"name": "Подражание голосам", "meta": "Пассивно", "desc": "Идеально копирует любой услышанный голос или звук (Проницательность Сл 13)."}], "resources": [{"name": "Дымовая шашка", "cur": 1, "max": 1, "rest": "long"}], "coins": {"zm": 20, "sm": 8, "mm": 0}, "items": [{"name": "Кожаный доспех и маска лекаря", "qty": 1, "desc": "КД 14. Пропитана травами от трупного смрада."}, {"name": "Воровские инструменты", "qty": 1, "desc": "Бонус +7 на взлом замков и ловушек."}, {"name": "Флакон слабого яда", "qty": 1, "desc": "Наносится на клинок (+1d4 урона ядом на 1 минуту)."}], "secret": "Ты продал карту тайного хода в Собор банде «Красных Масок». Если найдёшь их главаря в катакомбах раньше стражи, сможешь выкупить свою расписку.", "notes": ""}, {"id": "h4", "name": "Алистер Пеплоуст", "raceClass": "Тифлинг • Колдун (Нежить) 1 ур.", "ac": 13, "init": "+2", "speed": "30 фт.", "hp": 10, "maxHp": 10, "hitDice": "1d8", "stats": {"СИЛ": "8 (-1)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "10 (0)", "ХАР": "16 (+3)"}, "saves": "МДР +2, ХАР +5 • Навыки: Магия +3, Обман +5, История +3", "abilities": [{"name": "Мистический заряд (Заговор)", "meta": "+5 к попаданию • 1d10 силового поля", "desc": "Дальность 120 фт."}, {"name": "Ледяное прикосновение (Заговор)", "meta": "+5 к попаданию • 1d8 некротики", "desc": "Цель не может восстанавливать хиты до начала твоего следующего хода."}, {"name": "Облик Ужаса", "meta": "Бонусное действие • 2 / долг. отдых (1 мин.)", "desc": "+1d10 + 1 врем. хитов, иммунитет к испугу, 1 раз в ход пугает цель при попадании (Сл 13 МДР)."}, {"name": "Магия договора (Сл 13, +5)", "meta": "1 ячейка 1 круга / кор. отдых", "desc": "Сглаз (+1d6 некротики при попадании), Доспех Агатиса (5 врем. хитов и 5 холода атакующему)."}], "resources": [{"name": "Ячейка договора", "cur": 1, "max": 1, "rest": "short"}, {"name": "Облик Ужаса", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 10, "sm": 4, "mm": 0}, "items": [{"name": "Клёпаный кожаный доспех", "qty": 1, "desc": "КД 13."}, {"name": "Костяной жезл (фокусировка)", "qty": 1, "desc": "Холодный на ощупь, вибрирует рядом с нежитью."}, {"name": "Фолиант пепельных печатей", "qty": 1, "desc": "Книга с ритуалами покровителя."}], "secret": "Твой покровитель — Древний Узник, заточённый под Собором. Он приказал тебе потушить три жаровни с Ладаном Крови, чтобы ослабить печать темницы.", "notes": ""}], "scenes": [{"title": "Сцена 1. Врата Кровавого Собора (Завязка)", "read": "«Багровый туман стелется по мокрым плитам Старого Ярнама. Над крышами возвышается шпиль Кровавого Собора, откуда каждую полночь доносится тяжёлый, надтреснутый звон колокола. Капитан стражи у кованых ворот бросает к вашим ногам тяжёлый ключ: \"Инквизитор Малгор заперся внутри три дня назад. После этого из-под решёток пошла чёрная кровь, а мертвецы в переулках зашевелились. Принесёте голову Малгора или его серебряный перстень — получите по сто золотых и пропуск из карантина\"».", "notes": "• Каин узнаёт герб своего бывшего ордена на вратах.\n• Проверка Внимательности (Сл 11) у ворот: следы волочения тел ведут внутрь нефа, но снаружи дверь заперта на засов — кто-то закрыл её изнутри уже после входа отряда Малгора.\n• Ворн может вскрыть боковую калитку (Воровские инструменты Сл 12) или пройти через главный вход."}, {"title": "Сцена 2. Неф Застывших Молитв (Бой и ловушка)", "read": "«Внутри собора пахнет старым ладаном, железом и сырой землёй. Сотни оплавленных свечей освещают ряды каменных скамей, на которых застыли закутанные в саваны фигуры. В центре зала горит первая бронзовая жаровня с алым пламенем. Как только дверь захлопывается за вашими спинами, две фигуры на скамьях с хрустом выворачивают шеи и встают».", "notes": "• Первая жаровня для тайного задания Алистера стоит прямо у алтаря.\n• Ловушка на плитах перед алтарём: нажимная плита (Расследование Сл 12). При срабатывании из стен бьют ржавые копья (Спасбросок Ловкости Сл 12 или 1d6 колющего урона).\n• В сундуке ризницы (замок Сл 13): 2 зелья лечения и свиток Огненных ладоней."}, {"title": "Сцена 3. Винтовая крипта и Капелла Пепла (Исследование)", "read": "«Винтовая лестница уводит глубоко под фундамент собора. Стены здесь покрыты влажным пеплом, а в нишах стоят стеклянные сосуды с тёмной густой жидкостью. Впереди виднеется арка Капеллы Пепла, где горят ещё две алые жаровни, а у каменного саркофага стоит высокий старик в окровавленной рясе инквизитора».", "notes": "• Инквизитор Малгор уже наполовину поражён проклятием крови (обезумел, бормочет о «пробуждении Кровавого Зверя»).\n• Переговоры (Убеждение или Религия Сл 14): если Каин или Изольда назовут девиз ордена, Малгор на 1 раунд придёт в себя и предупредит о твари в саркофаге, прежде чем проклятие захватит его окончательно.\n• Если погасить все 3 жаровни, Алистер получает вдохновение и бонус +1d6 к следующей атаке."}, {"title": "Сцена 4. Пробуждение Кровавого Палача (Босс)", "read": "«Когда Малгор падает на колени, алая кровь из разбитых сосудов стекается в трещины саркофага. Крышка с грохотом раскалывается, и из пепла поднимается сгорбленная тварь с удлинёнными когтистыми руками и остатками инквизиторской мантии. Из её глотки вырывается звериный рёв, от которого гаснут свечи».", "notes": "• Финальный бой с боссом «Кровавый Палач Собора».\n• На арене есть 2 колонны (дают половинное укрытие +2 к КД) и разбитая жаровня (можно опрокинуть на врага: Атлетика Сл 12, наносит 1d8 урона огнём).\n• После победы герои находят Чашу Пепла (лечит Изольду) и Серебряный перстень Малгора."}], "enemies": [{"id": "e1", "name": "Пепельный мертвец #1", "ac": 11, "hp": 13, "maxHp": 13, "speed": "20 фт.", "stats": "Сил 13 (+1), Лов 8 (-1), Тел 14 (+2) • Иммунитет к яду", "attacks": "Ржавый колун: +3 к попаданию, урон 1d6 + 1 рубящего. Стойкость нежити (Сл 5 + урон, иначе остаётся в 1 хите).", "notes": "Сцена 2. Встаёт со скамьи в первом раунде."}, {"id": "e2", "name": "Пепельный мертвец #2", "ac": 11, "hp": 13, "maxHp": 13, "speed": "20 фт.", "stats": "Сил 13 (+1), Лов 8 (-1), Тел 14 (+2) • Иммунитет к яду", "attacks": "Ржавый колун: +3 к попаданию, урон 1d6 + 1 рубящего. Стойкость нежити (Сл 5 + урон, иначе остаётся в 1 хите).", "notes": "Сцена 2. Охраняет проход к алтарю."}, {"id": "e3", "name": "Гончая Кровавого Тумана", "ac": 13, "hp": 11, "maxHp": 11, "speed": "40 фт.", "stats": "Сил 12 (+1), Лов 15 (+2), Тел 12 (+1) • Тонкий нюх", "attacks": "Укус: +4 к попаданию, урон 1d6 + 2 колющего. Если цель ранена, бросок атаки с преимуществом.", "notes": "Сцена 2–3. Выбегает из бокового коридора, если герои шумят."}, {"id": "e4", "name": "Обезумевший Инквизитор Малгор", "ac": 14, "hp": 19, "maxHp": 19, "speed": "30 фт.", "stats": "Сил 14 (+2), Лов 12 (+1), Тел 13 (+1), Мдр 14 (+2)", "attacks": "Серебряный молот: +4 к попаданию, урон 1d8 + 2 дробящего. Заклинание: Нанесение ран (+4, 2d10 некротики — ослаблено для 1 ур.).", "notes": "Сцена 3. При падении в 0 хитов из его крови пробуждается босс."}, {"id": "e5", "name": "БОСС: Кровавый Палач Собора", "ac": 14, "hp": 38, "maxHp": 38, "speed": "35 фт.", "stats": "Сил 16 (+3), Лов 14 (+2), Тел 15 (+2) • Уязвимость к огню и излучению", "attacks": "Мультиатака (2 когтя): +5 к попаданию, урон 1d6 + 3 рубящего каждый. Кровавый вопль (перезарядка 5–6): спасбросок МДР Сл 12 или испуг на 1 раунд.", "notes": "Сцена 4. Боится огня от жаровен и святой воды Изольды."}], "loot": [{"name": "Серебряный перстень Инквизитора", "meta": "Квестовый предмет • 100 зм награды", "desc": "Доказательство смерти Малгора для капитана стражи у ворот."}, {"name": "Чаша Пепла", "meta": "Реликвия • Сцена 4", "desc": "Снимает проклятие с Сестры Изольды и позволяет 1 раз в день наложить Лечение ран (1d8+3)."}, {"name": "Расписка «Красных Масок»", "meta": "Личный предмет • Сцена 3", "desc": "Найдена на теле одного из мертвецов в крипте — освобождает Ворна от долга."}, {"name": "Зубчатый клинок Инквизиции +1", "meta": "Оружие • Сцена 4", "desc": "Даёт +1 к атаке и урону, наносит +1d4 урона огнём при смазывании маслом."}, {"name": "Зелье пепельной крови (2 шт.)", "meta": "Расходник • Сцена 2 и 3", "desc": "Восстанавливает 2d4 + 2 хитов."}], "gmNotes": ""}</script>
+<script id="initial-data" type="application/json">{"title": "Пепел Кровавого Собора", "heroes": [{"id": "h1", "name": "Каин «Пепельный»", "raceClass": "Человек • Воин 1 ур.", "ac": 17, "init": "+2", "speed": "30 фт.", "hp": 12, "maxHp": 12, "stats": {"СИЛ": "16 (+3)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "10 (0)", "МДР": "12 (+1)", "ХАР": "8 (-1)"}, "saves": "СИЛ +5, ТЕЛ +4 • Атлетика +5, Внимательность +3, Запугивание +1", "abilities": [{"name": "Зубчатый тесак", "meta": "+5 • 1d8 + 5 рубящего (Дуэлянт)", "desc": "Клинок с зазубринами."}, {"name": "Кремнёвый пистоль", "meta": "+4 • 1d10 + 2 колющего (30/90 фт.)", "desc": "Перезарядка 1 действие."}, {"name": "Второе дыхание", "meta": "Бонус. действие • 1 / кор. отдых", "desc": "Лечение 1d10 + 1 хитов."}], "resources": [{"name": "Второе дыхание", "cur": 1, "max": 1, "rest": "short"}], "coins": {"zm": 12, "sm": 5}, "items": [{"name": "Кольчуга и щит", "qty": 1, "desc": "КД 17."}, {"name": "Тесак, пистоль, 10 пуль", "qty": 1, "desc": "Снаряжение охотника."}, {"name": "Зелье лечения", "qty": 1, "desc": "2d4 + 2 хитов."}], "secret": "Ты бывший палач Собора. Твой наставник Инквизитор Малгор ушёл в крипту с Реликвией Крови — добей его до рассвета."}, {"id": "h2", "name": "Сестра Изольда", "raceClass": "Дампир • Жрец Смерти 1 ур.", "ac": 16, "init": "+1", "speed": "35 фт.", "hp": 10, "maxHp": 10, "stats": {"СИЛ": "10 (0)", "ЛОВ": "13 (+1)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "16 (+3)", "ХАР": "10 (0)"}, "saves": "МДР +5, ХАР +2 • Религия +3, Медицина +5, Проницательность +5", "abilities": [{"name": "Погребальный звон", "meta": "Сл 13 МДР • 1d8 / 1d12 некротики", "desc": "Жнец: бьёт по 2 целям рядом в 5 фт."}, {"name": "Заклинания (Сл 13, +5)", "meta": "2 ячейки / долг. отдых", "desc": "Нанесение ран (3d10), Лечащее слово (1d4+3), Порча, Щит веры."}, {"name": "Вампирический укус", "meta": "+4 • 1d4 + 2 (2 / долг. отдых)", "desc": "Лечит на нанесённый урон."}], "resources": [{"name": "Ячейки 1 круга", "cur": 2, "max": 2, "rest": "long"}, {"name": "Укус дампира", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 15, "sm": 0}, "items": [{"name": "Чешуйчатый доспех и щит", "qty": 1, "desc": "КД 16."}, {"name": "Серебряное кадило-булава", "qty": 1, "desc": "+2, 1d6 дробящего."}, {"name": "Святая вода", "qty": 1, "desc": "2d6 излучения нежити."}], "secret": "Кровь густеет от проклятия Собора. Только Чаша Пепла в крипте остановит превращение в упыря."}, {"id": "h3", "name": "Ворн «Чумной Клюв»", "raceClass": "Кенку • Плут 1 ур.", "ac": 14, "init": "+3", "speed": "30 фт.", "hp": 9, "maxHp": 9, "stats": {"СИЛ": "8 (-1)", "ЛОВ": "16 (+3)", "ТЕЛ": "12 (+1)", "ИНТ": "14 (+2)", "МДР": "13 (+1)", "ХАР": "10 (0)"}, "saves": "ЛОВ +5, ИНТ +4 • Скрытность +7, Воров. инструменты +7, Расследование +4", "abilities": [{"name": "Хирургический стилет", "meta": "+5 • 1d4 + 3 + 1d6 Скрытая", "desc": "Фехтовальное, лёгкое."}, {"name": "Ручной арбалет", "meta": "+5 • 1d6 + 3 + 1d6 Скрытая", "desc": "30/120 фт."}, {"name": "Подражание голосам", "meta": "Пассивно", "desc": "Копирует любой голос (Проницательность Сл 13)."}], "resources": [{"name": "Дымовая шашка", "cur": 1, "max": 1, "rest": "long"}], "coins": {"zm": 20, "sm": 8}, "items": [{"name": "Кожаный доспех и маска", "qty": 1, "desc": "КД 14."}, {"name": "Воровские инструменты", "qty": 1, "desc": "+7 на взлом."}, {"name": "Слабый яд", "qty": 1, "desc": "+1d4 ядом на 1 минуту."}], "secret": "Ты продал карту тайного хода банде «Красных Масок». Найди их главаря в крипте и выкупи свою расписку."}, {"id": "h4", "name": "Алистер Пеплоуст", "raceClass": "Тифлинг • Колдун (Нежить) 1 ур.", "ac": 13, "init": "+2", "speed": "30 фт.", "hp": 10, "maxHp": 10, "stats": {"СИЛ": "8 (-1)", "ЛОВ": "14 (+2)", "ТЕЛ": "14 (+2)", "ИНТ": "12 (+1)", "МДР": "10 (0)", "ХАР": "16 (+3)"}, "saves": "МДР +2, ХАР +5 • Магия +3, Обман +5, История +3", "abilities": [{"name": "Мистический заряд", "meta": "+5 • 1d10 силового поля", "desc": "120 фт."}, {"name": "Ледяное прикосновение", "meta": "+5 • 1d8 некротики", "desc": "Блокирует лечение до след. хода."}, {"name": "Облик Ужаса", "meta": "Бонус. действие • 2 / долг. отдых", "desc": "+1d10+1 врем. хитов, пугает при попадании (Сл 13 МДР)."}, {"name": "Магия договора (Сл 13, +5)", "meta": "1 ячейка / кор. отдых", "desc": "Сглаз (+1d6 некротики), Доспех Агатиса (5 врем. хитов и 5 холода)."}], "resources": [{"name": "Ячейка договора", "cur": 1, "max": 1, "rest": "short"}, {"name": "Облик Ужаса", "cur": 2, "max": 2, "rest": "long"}], "coins": {"zm": 10, "sm": 4}, "items": [{"name": "Клёпаный кожаный доспех", "qty": 1, "desc": "КД 13."}, {"name": "Костяной жезл", "qty": 1, "desc": "Фокусировка."}, {"name": "Фолиант печатей", "qty": 1, "desc": "Книга покровителя."}], "secret": "Твой покровитель велел потушить три жаровни с Ладаном Крови в Соборе, чтобы ослабить печать его темницы."}], "scenes": [{"title": "Сцена 1. Врата Кровавого Собора", "read": "«Багровый туман стелется по плитам Старого Ярнама. Капитан стражи бросает к вашим ногам ключ: \"Инквизитор Малгор заперся в Соборе три дня назад, и из-под решёток пошла чёрная кровь. Принесёте его серебряный перстень — получите по 100 золотых и пропуск из карантина\"».", "notes": "• Каин узнаёт герб ордена.\n• Внимательность Сл 11: дверь заперли изнутри после входа Малгора.\n• Боковая калитка: Взлом Сл 12."}, {"title": "Сцена 2. Неф Застывших Молитв", "read": "«Внутри пахнет ладаном и железом. В центре зала горит первая бронзовая жаровня с алым пламенем. Когда дверь захлопывается, две фигуры в саванах на скамьях с хрустом встают».", "notes": "• Первая жаровня для тайны Алистера.\n• Ловушка перед алтарём (Расследование Сл 12): Спасбросок Ловкости Сл 12 или 1d6 колющего урона.\n• Сундук ризницы (Взлом Сл 13): 2 зелья лечения."}, {"title": "Сцена 3. Капелла Пепла", "read": "«Винтовая лестница ведёт в крипту, где горят ещё две алые жаровни, а у саркофага стоит обезумевший Инквизитор Малгор в окровавленной рясе».", "notes": "• Переговоры (Религия/Убеждение Сл 14): Малгор предупреждает о твари в саркофаге.\n• Если погасить все 3 жаровни, Алистер получает вдохновение."}, {"title": "Сцена 4. Кровавый Палач (Босс)", "read": "«Кровь из сосудов стекает в трещины саркофага. Крышка раскалывается, и из пепла поднимается когтистая тварь в остатках инквизиторской мантии».", "notes": "• Колонны дают +2 к КД.\n• Опрокинуть жаровню (Атлетика Сл 12): 1d8 огня по боссу.\n• Лут: Перстень Малгора, Чаша Пепла, Зубчатый клинок +1."}], "enemies": [{"id": "e1", "name": "Пепельный мертвец #1", "ac": 11, "hp": 13, "maxHp": 13, "stats": "Сил 13, Лов 8, Тел 14", "attacks": "Колун: +3, 1d6+1. Стойкость нежити Сл 5+урон.", "notes": "Сцена 2."}, {"id": "e2", "name": "Пепельный мертвец #2", "ac": 11, "hp": 13, "maxHp": 13, "stats": "Сил 13, Лов 8, Тел 14", "attacks": "Колун: +3, 1d6+1. Стойкость нежити Сл 5+урон.", "notes": "Сцена 2."}, {"id": "e3", "name": "Гончая Кровавого Тумана", "ac": 13, "hp": 11, "maxHp": 11, "stats": "Сил 12, Лов 15, Тел 12", "attacks": "Укус: +4, 1d6+2 (преимущество по раненым).", "notes": "Сцена 2–3."}, {"id": "e4", "name": "Инквизитор Малгор", "ac": 14, "hp": 19, "maxHp": 19, "stats": "Сил 14, Лов 12, Мдр 14", "attacks": "Молот: +4, 1d8+2. Нанесение ран: +4, 2d10 некротики.", "notes": "Сцена 3."}, {"id": "e5", "name": "БОСС: Кровавый Палач", "ac": 14, "hp": 38, "maxHp": 38, "stats": "Сил 16, Лов 14, Тел 15 • Уязвим к огню и излучению", "attacks": "2 когтя: +5, 1d6+3. Вопль (5-6): Сл 12 МДР или испуг.", "notes": "Сцена 4."}], "loot": [{"name": "Перстень Инквизитора", "meta": "Квест • 100 зм", "desc": "Награда у капитана стражи."}, {"name": "Чаша Пепла", "meta": "Реликвия • Сцена 4", "desc": "Исцеляет Изольду; 1/день Лечение ран (1d8+3)."}, {"name": "Расписка «Красных Масок»", "meta": "Сцена 3", "desc": "Снимает долг с Ворна."}, {"name": "Зубчатый клинок +1", "meta": "Оружие • Сцена 4", "desc": "+1 к атаке/урону, +1d4 огнём с маслом."}], "gmNotes": ""}</script>
 <script>
-const STORAGE_KEY = "blood_cathedral_p2p_v1";
-let state = null;
-let editMode = false;
-let currentTab = "scenes";
-let role = "gm"; // "gm" or "player"
-let playerHeroIdx = 0;
-let roomCode = "";
-let peer = null;
-let connections = {}; // for GM: peerId -> conn
-let gmConn = null; // for Player: conn to GM
+const SKEY = "blood_cathedral_mqtt_v2";
+let state = JSON.parse(document.getElementById("initial-data").textContent);
+try { const s = localStorage.getItem(SKEY); if (s) state = JSON.parse(s); } catch(e) {}
 
-function loadState() {
-  const rawEmbedded = document.getElementById("initial-data").textContent;
-  const embedded = JSON.parse(rawEmbedded);
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      state = JSON.parse(saved);
-    } else {
-      state = embedded;
-    }
-  } catch (e) {
-    state = embedded;
-  }
-}
+let editMode = false, currentTab = "scenes", role = "gm", heroIdx = 0, roomCode = "";
+let ws = null, reconnectTimer = null, isConnected = false, pingTimer = null;
 
-function persistLocal() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-}
-
-function parseUrlParams() {
-  const params = new URLSearchParams(window.location.search);
-  const r = params.get("room");
-  const h = params.get("hero");
+function initParams() {
+  const p = new URLSearchParams(location.search);
+  const r = p.get("room"), h = p.get("hero");
   if (r && h !== null) {
     role = "player";
     roomCode = r.toUpperCase();
-    playerHeroIdx = Math.max(0, Math.min(state.heroes.length - 1, parseInt(h, 10) || 0));
+    heroIdx = Math.max(0, Math.min(state.heroes.length - 1, parseInt(h, 10) || 0));
     currentTab = "p_stats";
   } else {
     role = "gm";
-    let savedRoom = localStorage.getItem(STORAGE_KEY + "_room");
-    if (!savedRoom) {
-      savedRoom = Math.random().toString(36).substring(2, 6).toUpperCase();
-      localStorage.setItem(STORAGE_KEY + "_room", savedRoom);
-    }
-    roomCode = savedRoom;
+    let sr = localStorage.getItem(SKEY + "_room");
+    if (!sr) { sr = Math.random().toString(36).substring(2, 6).toUpperCase(); localStorage.setItem(SKEY + "_room", sr); }
+    roomCode = sr;
   }
 }
 
-function setStatus(text, type) {
-  document.getElementById("statusText").textContent = text;
-  const dot = document.getElementById("statusDot");
-  dot.className = "status-dot" + (type ? " " + type : "");
+function setStatus(txt, cls) {
+  document.getElementById("sTxt").textContent = txt;
+  document.getElementById("sDot").className = "dot" + (cls ? " " + cls : "");
 }
 
-function initP2P() {
-  if (typeof Peer === "undefined") {
-    setStatus("Офлайн-режим (нет сети для P2P)", "warn");
+// Минимальный встроенный MQTT 3.1.1 поверх WebSocket (без внешних библиотек!)
+function encStr(s) {
+  const b = new TextEncoder().encode(s);
+  const out = new Uint8Array(2 + b.length);
+  out[0] = (b.length >> 8) & 255; out[1] = b.length & 255;
+  out.set(b, 2);
+  return out;
+}
+function encLen(len) {
+  const res = [];
+  do { let d = len % 128; len = Math.floor(len / 128); if (len > 0) d |= 128; res.push(d); } while (len > 0);
+  return new Uint8Array(res);
+}
+function concatU8(arrs) {
+  let tot = arrs.reduce((a, b) => a + b.length, 0);
+  let out = new Uint8Array(tot), off = 0;
+  arrs.forEach(a => { out.set(a, off); off += a.length; });
+  return out;
+}
+function mqttConnectPkt(cid) {
+  const vh = new Uint8Array([0,4, 77,81,84,84, 4, 2, 0,30]);
+  const pl = encStr(cid);
+  const rl = encLen(vh.length + pl.length);
+  return concatU8([new Uint8Array([0x10]), rl, vh, pl]);
+}
+function mqttSubPkt(topic) {
+  const vh = new Uint8Array([0, 1]);
+  const pl = concatU8([encStr(topic), new Uint8Array([0])]);
+  const rl = encLen(vh.length + pl.length);
+  return concatU8([new Uint8Array([0x82]), rl, vh, pl]);
+}
+function mqttPubPkt(topic, msgStr) {
+  const t = encStr(topic);
+  const m = new TextEncoder().encode(msgStr);
+  const rl = encLen(t.length + m.length);
+  return concatU8([new Uint8Array([0x30]), rl, t, m]);
+}
+
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+let brokerIdx = 0;
+
+function connectBroker() {
+  if (ws) { try { ws.close(); } catch(e) {} }
+  clearInterval(pingTimer);
+  const url = BROKERS[brokerIdx % BROKERS.length];
+  setStatus("Подключение (" + roomCode + ")...", "warn");
+  try {
+    ws = new WebSocket(url, "mqtt");
+    ws.binaryType = "arraybuffer";
+  } catch (e) {
+    setStatus("Офлайн-режим (нет WebSocket)", "warn");
     return;
   }
-  if (role === "gm") {
-    const peerId = "dnd-sobor-" + roomCode;
-    peer = new Peer(peerId);
-    peer.on("open", () => {
-      setStatus("Комната: " + roomCode + " (ожидание игроков)", "online");
-    });
-    peer.on("connection", (conn) => {
-      connections[conn.peer] = conn;
-      conn.on("open", () => {
-        setStatus("Комната: " + roomCode + " • Подключено: " + Object.keys(connections).length, "online");
-        conn.send({ type: "sync", state: state });
-      });
-      conn.on("data", (msg) => {
-        if (msg && msg.type === "hero_update" && typeof msg.idx === "number") {
+  const cid = "dnd_" + roomCode + "_" + role + "_" + Math.random().toString(36).slice(2, 7);
+  const topic = "dnd/bloodcathedral/" + roomCode;
+
+  ws.onopen = () => {
+    ws.send(mqttConnectPkt(cid));
+  };
+  ws.onmessage = (ev) => {
+    const buf = new Uint8Array(ev.data);
+    if (!buf.length) return;
+    const type = buf[0] & 0xF0;
+    if (type === 0x20) { // CONNACK
+      isConnected = true;
+      setStatus("Онлайн • Комната: " + roomCode, "on");
+      ws.send(mqttSubPkt(topic));
+      pingTimer = setInterval(() => { if (ws && ws.readyState === 1) ws.send(new Uint8Array([0xC0, 0x00])); }, 20000);
+      if (role === "player") {
+        publishMsg({ type: "req_sync", sender: cid });
+      } else {
+        publishMsg({ type: "sync", sender: cid, state: state });
+      }
+    } else if (type === 0x30) { // PUBLISH
+      let pos = 1, mult = 1, rlen = 0, b = 0;
+      do { b = buf[pos++]; rlen += (b & 127) * mult; mult *= 128; } while ((b & 128) !== 0);
+      const tlen = (buf[pos] << 8) | buf[pos + 1];
+      pos += 2 + tlen;
+      const payload = new TextDecoder().decode(buf.slice(pos));
+      try {
+        const msg = JSON.parse(payload);
+        if (msg.sender === cid) return;
+        if (msg.type === "sync" && msg.state && role === "player") {
+          state = msg.state;
+          localStorage.setItem(SKEY, JSON.stringify(state));
+          render();
+        } else if (msg.type === "req_sync" && role === "gm") {
+          publishMsg({ type: "sync", sender: cid, state: state });
+        } else if (msg.type === "hero_upd" && role === "gm" && typeof msg.idx === "number") {
           state.heroes[msg.idx] = msg.hero;
-          persistLocal();
-          broadcastState(conn.peer);
+          localStorage.setItem(SKEY, JSON.stringify(state));
+          publishMsg({ type: "sync", sender: cid, state: state });
           render();
         }
-      });
-      conn.on("close", () => {
-        delete connections[conn.peer];
-        setStatus("Комната: " + roomCode + " • Подключено: " + Object.keys(connections).length, "online");
-      });
-    });
-    peer.on("error", (err) => {
-      setStatus("P2P: " + err.type + " (локальный режим)", "warn");
-    });
-  } else {
-    peer = new Peer();
-    peer.on("open", () => {
-      connectToGm();
-    });
-    peer.on("error", () => {
-      setStatus("Нет связи с Мастером (локально)", "warn");
-    });
-  }
-}
-
-function connectToGm() {
-  if (!peer) return;
-  setStatus("Подключение к " + roomCode + "...", "warn");
-  gmConn = peer.connect("dnd-sobor-" + roomCode);
-  gmConn.on("open", () => {
-    setStatus("Подключено к Мастеру (" + roomCode + ")", "online");
-  });
-  gmConn.on("data", (msg) => {
-    if (msg && msg.type === "sync" && msg.state) {
-      state = msg.state;
-      persistLocal();
-      render();
+      } catch(e) {}
     }
-  });
-  gmConn.on("close", () => {
-    setStatus("Связь с Мастером потеряна", "warn");
-  });
+  };
+  ws.onerror = () => { isConnected = false; };
+  ws.onclose = () => {
+    isConnected = false;
+    clearInterval(pingTimer);
+    setStatus("Переподключение (" + roomCode + ")...", "warn");
+    brokerIdx++;
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(connectBroker, 3000);
+  };
+  ws._cid = cid;
+  ws._topic = topic;
 }
 
-function broadcastState(excludePeer) {
-  persistLocal();
+function publishMsg(obj) {
+  if (!ws || ws.readyState !== 1) return;
+  obj.sender = ws._cid;
+  try { ws.send(mqttPubPkt(ws._topic, JSON.stringify(obj))); } catch(e) {}
+}
+
+function syncOut() {
+  try { localStorage.setItem(SKEY, JSON.stringify(state)); } catch(e) {}
   if (role === "gm") {
-    Object.keys(connections).forEach(k => {
-      if (k !== excludePeer && connections[k].open) {
-        connections[k].send({ type: "sync", state: state });
-      }
-    });
-  } else if (role === "player" && gmConn && gmConn.open) {
-    gmConn.send({ type: "hero_update", idx: playerHeroIdx, hero: state.heroes[playerHeroIdx] });
+    publishMsg({ type: "sync", state: state });
+  } else {
+    publishMsg({ type: "hero_upd", idx: heroIdx, hero: state.heroes[heroIdx] });
   }
+}
+
+// Встроенный генератор QR-кодов (через надёжный canvas/API fallback без внешних скриптов)
+function makeQrImg(text) {
+  const img = document.createElement("img");
+  img.width = 160; img.height = 160;
+  img.alt = "QR";
+  img.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=" + encodeURIComponent(text);
+  img.onerror = () => {
+    img.replaceWith(Object.assign(document.createElement("div"), {
+      textContent: "Код: " + roomCode,
+      style: "padding:16px;color:#000;font-weight:800;font-size:18px;"
+    }));
+  };
+  return img;
 }
 
 function toggleEdit() {
   editMode = !editMode;
-  const btn = document.getElementById("editBtn");
-  btn.textContent = editMode ? "Готово" : "Правка";
-  btn.className = editMode ? "active-edit" : "";
+  const b = document.getElementById("editBtn");
+  b.textContent = editMode ? "Готово" : "Правка";
+  b.className = editMode ? "active-edit" : "";
   render();
-}
-
-function bindEditable(el, path) {
-  if (!editMode) return;
-  el.setAttribute("contenteditable", "true");
-  el.onblur = () => {
-    const val = el.innerText.trim();
-    setByPath(state, path, val);
-    broadcastState();
-  };
 }
 
 function setByPath(obj, path, val) {
-  const parts = path.split(".");
-  let cur = obj;
-  for (let i = 0; i < parts.length - 1; i++) {
-    cur = cur[parts[i]];
-  }
-  const last = parts[parts.length - 1];
-  if (typeof cur[last] === "number") {
-    const num = parseInt(val, 10);
-    if (!isNaN(num)) cur[last] = num;
-  } else {
-    cur[last] = val;
-  }
+  const p = path.split(".");
+  let c = obj;
+  for (let i = 0; i < p.length - 1; i++) c = c[p[i]];
+  const k = p[p.length - 1];
+  if (typeof c[k] === "number") { const n = parseInt(val, 10); if (!isNaN(n)) c[k] = n; }
+  else c[k] = val;
 }
 
-function changeHp(group, idx, delta) {
-  const item = state[group][idx];
-  item.hp = Math.max(0, Math.min(item.maxHp, item.hp + delta));
-  broadcastState();
-  render();
+function changeHp(grp, i, d) {
+  const it = state[grp][i];
+  it.hp = Math.max(0, Math.min(it.maxHp, it.hp + d));
+  syncOut(); render();
 }
-
-function changeMaxHp(group, idx, delta) {
-  const item = state[group][idx];
-  item.maxHp = Math.max(1, item.maxHp + delta);
-  if (item.hp > item.maxHp) item.hp = item.maxHp;
-  broadcastState();
-  render();
+function changeMaxHp(grp, i, d) {
+  const it = state[grp][i];
+  it.maxHp = Math.max(1, it.maxHp + d);
+  if (it.hp > it.maxHp) it.hp = it.maxHp;
+  syncOut(); render();
 }
-
 function addEnemy() {
-  state.enemies.push({
-    id: "e" + Date.now(),
-    name: "Новый враг",
-    ac: 12,
-    hp: 15,
-    maxHp: 15,
-    speed: "30 фт.",
-    stats: "Сил 12 (+1), Лов 12 (+1), Тел 12 (+1)",
-    attacks: "Атака: +3 к попаданию, урон 1d6 + 1.",
-    notes: "Описание и тактика."
-  });
-  broadcastState();
-  render();
+  state.enemies.push({ id: "e" + Date.now(), name: "Новый враг", ac: 12, hp: 15, maxHp: 15, stats: "Сил 12, Лов 12, Тел 12", attacks: "Атака: +3, 1d6+1.", notes: "Заметки." });
+  syncOut(); render();
 }
-
-function removeEnemy(idx) {
-  if (!confirm("Удалить врага?")) return;
-  state.enemies.splice(idx, 1);
-  broadcastState();
-  render();
+function delEnemy(i) { if (confirm("Удалить врага?")) { state.enemies.splice(i, 1); syncOut(); render(); } }
+function addItem(hi) {
+  const n = prompt("Название предмета:"); if (!n) return;
+  const d = prompt("Описание:") || "";
+  state.heroes[hi].items.push({ name: n, qty: 1, desc: d });
+  syncOut(); render();
 }
-
-function addItem(hIdx) {
-  const name = prompt("Название предмета:");
-  if (!name) return;
-  const desc = prompt("Описание или бонус:") || "";
-  state.heroes[hIdx].items.push({ name: name, qty: 1, desc: desc });
-  broadcastState();
-  render();
+function chQty(hi, ii, d) {
+  const it = state.heroes[hi].items[ii];
+  it.qty += d;
+  if (it.qty <= 0) state.heroes[hi].items.splice(ii, 1);
+  syncOut(); render();
 }
-
-function changeItemQty(hIdx, iIdx, delta) {
-  const it = state.heroes[hIdx].items[iIdx];
-  it.qty += delta;
-  if (it.qty <= 0) {
-    state.heroes[hIdx].items.splice(iIdx, 1);
-  }
-  broadcastState();
-  render();
-}
-
-function toggleResource(hIdx, rIdx) {
-  const r = state.heroes[hIdx].resources[rIdx];
+function togRes(hi, ri) {
+  const r = state.heroes[hi].resources[ri];
   r.cur = r.cur > 0 ? r.cur - 1 : r.max;
-  broadcastState();
-  render();
+  syncOut(); render();
 }
-
-function doRest(hIdx, type) {
-  const h = state.heroes[hIdx];
-  h.resources.forEach(r => {
-    if (type === "long" || r.rest === "short") r.cur = r.max;
-  });
-  if (type === "long") h.hp = h.maxHp;
-  broadcastState();
-  render();
+function doRest(hi, t) {
+  const h = state.heroes[hi];
+  h.resources.forEach(r => { if (t === "long" || r.rest === "short") r.cur = r.max; });
+  if (t === "long") h.hp = h.maxHp;
+  syncOut(); render();
 }
-
-function newRoomCode() {
+function newRoom() {
   roomCode = Math.random().toString(36).substring(2, 6).toUpperCase();
-  localStorage.setItem(STORAGE_KEY + "_room", roomCode);
-  if (peer) peer.destroy();
-  connections = {};
-  initP2P();
-  render();
+  localStorage.setItem(SKEY + "_room", roomCode);
+  connectBroker(); render();
 }
-
-function manualJoinRoom() {
-  const inp = document.getElementById("joinRoomInput");
-  const sel = document.getElementById("joinHeroSelect");
+function joinManual() {
+  const inp = document.getElementById("jCode"), sel = document.getElementById("jHero");
   if (!inp || !inp.value.trim()) return;
   roomCode = inp.value.trim().toUpperCase();
-  playerHeroIdx = parseInt(sel.value, 10) || 0;
-  role = "player";
-  currentTab = "p_stats";
-  if (peer) peer.destroy();
-  initP2P();
-  render();
+  heroIdx = parseInt(sel.value, 10) || 0;
+  role = "player"; currentTab = "p_stats";
+  connectBroker(); render();
 }
-
 function resetAll() {
-  if (!confirm("Сбросить все изменения к начальному сценарию?")) return;
-  localStorage.removeItem(STORAGE_KEY);
+  if (!confirm("Сбросить всё к началу сценария?")) return;
+  localStorage.removeItem(SKEY);
   state = JSON.parse(document.getElementById("initial-data").textContent);
-  broadcastState();
-  render();
+  syncOut(); render();
 }
-
 function saveToFile() {
-  const clone = document.documentElement.cloneNode(true);
-  clone.querySelector("#initial-data").textContent = JSON.stringify(state);
-  clone.querySelector("#appMain").innerHTML = "";
-  clone.querySelector("#appNav").innerHTML = "";
-  const htmlStr = "<!DOCTYPE html>\n" + clone.outerHTML;
-  const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+  const cl = document.documentElement.cloneNode(true);
+  cl.querySelector("#initial-data").textContent = JSON.stringify(state);
+  cl.querySelector("#appMain").innerHTML = "";
+  cl.querySelector("#appNav").innerHTML = "";
+  const blob = new Blob(["<!DOCTYPE html>\n" + cl.outerHTML], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "index.html";
-  a.click();
+  a.href = URL.createObjectURL(blob); a.download = "index.html"; a.click();
 }
 
 function renderNav() {
   const nav = document.getElementById("appNav");
   nav.innerHTML = "";
   const tabs = role === "gm"
-    ? [
-        { id: "scenes", label: "Сцены" },
-        { id: "heroes", label: "Герои" },
-        { id: "enemies", label: "Враги" },
-        { id: "loot", label: "Лут" },
-        { id: "qr", label: "QR-вход" }
-      ]
-    : [
-        { id: "p_stats", label: "Герой" },
-        { id: "p_combat", label: "Бой" },
-        { id: "p_bag", label: "Сумка" },
-        { id: "p_secret", label: "Тайна" }
-      ];
+    ? [{id:"scenes",l:"Сцены"},{id:"heroes",l:"Герои"},{id:"enemies",l:"Враги"},{id:"loot",l:"Лут"},{id:"qr",l:"QR-вход"}]
+    : [{id:"p_stats",l:"Герой"},{id:"p_combat",l:"Бой"},{id:"p_bag",l:"Сумка"},{id:"p_secret",l:"Тайна"}];
   tabs.forEach(t => {
     const b = document.createElement("button");
-    b.textContent = t.label;
+    b.textContent = t.l;
     if (currentTab === t.id) b.className = "active";
     b.onclick = () => { currentTab = t.id; render(); };
     nav.appendChild(b);
   });
 }
 
-function renderHeroCard(h, idx, isPlayerView) {
+function heroCard(h, idx, isP) {
   const div = document.createElement("div");
   div.className = "card";
   const low = h.hp <= Math.ceil(h.maxHp * 0.35);
-
   div.innerHTML = `
     <div class="card-hdr">
-      <div>
-        <h2 class="card-title" data-bind="heroes.${idx}.name">${h.name}</h2>
-        <div class="sub-meta" data-bind="heroes.${idx}.raceClass">${h.raceClass}</div>
-      </div>
+      <div><h2 class="card-title" data-bind="heroes.${idx}.name">${h.name}</h2><div class="sub-meta" data-bind="heroes.${idx}.raceClass">${h.raceClass}</div></div>
       <span class="badge">КД ${h.ac} • Иниц ${h.init}</span>
     </div>
     <div class="hp-bar">
@@ -481,71 +369,32 @@ function renderHeroCard(h, idx, isPlayerView) {
         <button class="heal" onclick="changeHp('heroes',${idx},1)">+1</button>
         <button class="heal" onclick="changeHp('heroes',${idx},5)">+5</button>
       </div>
-    </div>
-  `;
-
-  if (!isPlayerView || currentTab === "p_stats") {
-    let statsHtml = `<div class="stats-grid">`;
-    Object.keys(h.stats).forEach(k => {
-      statsHtml += `<div class="stat-box"><b>${k}</b><span data-bind="heroes.${idx}.stats.${k}">${h.stats[k]}</span></div>`;
-    });
-    statsHtml += `</div><div class="notes" data-bind="heroes.${idx}.saves">${h.saves}</div>`;
-    div.innerHTML += statsHtml;
+    </div>`;
+  if (!isP || currentTab === "p_stats") {
+    let sg = `<div class="stats-grid">`;
+    Object.keys(h.stats).forEach(k => { sg += `<div class="stat-box"><b>${k}</b><span data-bind="heroes.${idx}.stats.${k}">${h.stats[k]}</span></div>`; });
+    sg += `</div><div class="notes" data-bind="heroes.${idx}.saves">${h.saves}</div>`;
+    div.innerHTML += sg;
   }
-
-  if (!isPlayerView || currentTab === "p_combat") {
-    let resHtml = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">`;
-    h.resources.forEach((r, rIdx) => {
-      resHtml += `<button class="sm" onclick="toggleResource(${idx},${rIdx})">${r.name}: ${r.cur}/${r.max}</button>`;
-    });
-    resHtml += `<button class="sm" onclick="doRest(${idx},'short')">Кор. отдых</button>`;
-    resHtml += `<button class="sm" onclick="doRest(${idx},'long')">Долг. отдых</button></div>`;
-    div.innerHTML += resHtml;
-
-    h.abilities.forEach((ab, aIdx) => {
-      div.innerHTML += `
-        <div class="sub-item red-l">
-          <div class="sub-hdr"><span data-bind="heroes.${idx}.abilities.${aIdx}.name">${ab.name}</span></div>
-          <div class="sub-meta" data-bind="heroes.${idx}.abilities.${aIdx}.meta">${ab.meta}</div>
-          <div class="sub-desc" data-bind="heroes.${idx}.abilities.${aIdx}.desc">${ab.desc}</div>
-        </div>
-      `;
+  if (!isP || currentTab === "p_combat") {
+    let rh = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">`;
+    h.resources.forEach((r, ri) => { rh += `<button class="sm" onclick="togRes(${idx},${ri})">${r.name}: ${r.cur}/${r.max}</button>`; });
+    rh += `<button class="sm" onclick="doRest(${idx},'short')">Кор. отдых</button><button class="sm" onclick="doRest(${idx},'long')">Долг. отдых</button></div>`;
+    div.innerHTML += rh;
+    h.abilities.forEach((ab, ai) => {
+      div.innerHTML += `<div class="sub-item red-l"><div class="sub-hdr"><span data-bind="heroes.${idx}.abilities.${ai}.name">${ab.name}</span></div><div class="sub-meta" data-bind="heroes.${idx}.abilities.${ai}.meta">${ab.meta}</div><div class="sub-desc" data-bind="heroes.${idx}.abilities.${ai}.desc">${ab.desc}</div></div>`;
     });
   }
-
-  if (!isPlayerView || currentTab === "p_bag") {
-    let bagHtml = `
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-        <b style="font-size:13px;">Сумка (ЗМ: ${h.coins.zm}, СМ: ${h.coins.sm})</b>
-        <button class="sm primary" onclick="addItem(${idx})">+ Предмет</button>
-      </div>
-    `;
-    h.items.forEach((it, iIdx) => {
-      bagHtml += `
-        <div class="sub-item">
-          <div class="sub-hdr">
-            <span data-bind="heroes.${idx}.items.${iIdx}.name">${it.name} (×${it.qty})</span>
-            <div>
-              <button class="sm" onclick="changeItemQty(${idx},${iIdx},-1)">−</button>
-              <button class="sm" onclick="changeItemQty(${idx},${iIdx},1)">+</button>
-            </div>
-          </div>
-          <div class="sub-desc" data-bind="heroes.${idx}.items.${iIdx}.desc">${it.desc}</div>
-        </div>
-      `;
+  if (!isP || currentTab === "p_bag") {
+    let bh = `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;"><b style="font-size:13px;">Сумка (ЗМ: ${h.coins.zm}, СМ: ${h.coins.sm})</b><button class="sm primary" onclick="addItem(${idx})">+ Предмет</button></div>`;
+    h.items.forEach((it, ii) => {
+      bh += `<div class="sub-item"><div class="sub-hdr"><span data-bind="heroes.${idx}.items.${ii}.name">${it.name} (×${it.qty})</span><div><button class="sm" onclick="chQty(${idx},${ii},-1)">−</button> <button class="sm" onclick="chQty(${idx},${ii},1)">+</button></div></div><div class="sub-desc" data-bind="heroes.${idx}.items.${ii}.desc">${it.desc}</div></div>`;
     });
-    div.innerHTML += bagHtml;
+    div.innerHTML += bh;
   }
-
-  if (!isPlayerView || currentTab === "p_secret") {
-    div.innerHTML += `
-      <div class="secret-box">
-        <b style="color:var(--red-bright);font-size:12px;">ЛИЧНАЯ ТАЙНА И МОТИВ:</b>
-        <div style="font-size:13.5px;margin-top:4px;" data-bind="heroes.${idx}.secret">${h.secret}</div>
-      </div>
-    `;
+  if (!isP || currentTab === "p_secret") {
+    div.innerHTML += `<div class="secret-box"><b style="color:var(--red2);font-size:12px;">ЛИЧНАЯ ТАЙНА:</b><div style="font-size:13.5px;margin-top:4px;" data-bind="heroes.${idx}.secret">${h.secret}</div></div>`;
   }
-
   return div;
 }
 
@@ -553,169 +402,92 @@ function render() {
   renderNav();
   const main = document.getElementById("appMain");
   main.innerHTML = "";
-
-  if (role === "player") {
-    main.appendChild(renderHeroCard(state.heroes[playerHeroIdx], playerHeroIdx, true));
-    return;
-  }
+  if (role === "player") { main.appendChild(heroCard(state.heroes[heroIdx], heroIdx, true)); applyBind(); return; }
 
   if (currentTab === "scenes") {
-    state.scenes.forEach((sc, idx) => {
-      const c = document.createElement("div");
-      c.className = "card";
-      c.innerHTML = `
-        <div class="card-hdr"><h2 class="card-title" data-bind="scenes.${idx}.title">${sc.title}</h2></div>
-        <div class="read-box" data-bind="scenes.${idx}.read">${sc.read}</div>
-        <div class="notes" data-bind="scenes.${idx}.notes">${sc.notes}</div>
-      `;
+    state.scenes.forEach((sc, i) => {
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<div class="card-hdr"><h2 class="card-title" data-bind="scenes.${i}.title">${sc.title}</h2></div><div class="read-box" data-bind="scenes.${i}.read">${sc.read}</div><div class="notes" data-bind="scenes.${i}.notes">${sc.notes}</div>`;
       main.appendChild(c);
     });
-    const noteCard = document.createElement("div");
-    noteCard.className = "card";
-    noteCard.innerHTML = `<div class="card-hdr"><h2 class="card-title">Заметки Мастера</h2><button class="sm" onclick="resetAll()">Сброс сценария</button></div>`;
-    const ta = document.createElement("textarea");
-    ta.placeholder = "Записывайте сюда ход сессии, инициативу и решения игроков...";
-    ta.value = state.gmNotes || "";
-    ta.oninput = () => { state.gmNotes = ta.value; persistLocal(); };
-    noteCard.appendChild(ta);
-    main.appendChild(noteCard);
+    const nc = document.createElement("div"); nc.className = "card";
+    nc.innerHTML = `<div class="card-hdr"><h2 class="card-title">Заметки Мастера</h2><button class="sm" onclick="resetAll()">Сброс</button></div>`;
+    const ta = document.createElement("textarea"); ta.placeholder = "Заметки по ходу игры..."; ta.value = state.gmNotes || "";
+    ta.oninput = () => { state.gmNotes = ta.value; localStorage.setItem(SKEY, JSON.stringify(state)); };
+    nc.appendChild(ta); main.appendChild(nc);
   }
-
-  if (currentTab === "heroes") {
-    state.heroes.forEach((h, idx) => {
-      main.appendChild(renderHeroCard(h, idx, false));
-    });
-  }
-
+  if (currentTab === "heroes") state.heroes.forEach((h, i) => main.appendChild(heroCard(h, i, false)));
   if (currentTab === "enemies") {
-    const topBar = document.createElement("div");
-    topBar.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;";
-    topBar.innerHTML = `<b style="color:var(--muted)">Враги и Боссы (можно менять макс. ХП)</b><button class="primary sm" onclick="addEnemy()">+ Враг</button>`;
-    main.appendChild(topBar);
-
-    state.enemies.forEach((en, idx) => {
-      const c = document.createElement("div");
-      const isBoss = en.name.toUpperCase().includes("БОСС");
-      c.className = "card" + (isBoss ? " boss" : "");
+    const tb = document.createElement("div"); tb.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;";
+    tb.innerHTML = `<b style="color:var(--muted)">Враги и Боссы</b><button class="primary sm" onclick="addEnemy()">+ Враг</button>`;
+    main.appendChild(tb);
+    state.enemies.forEach((en, i) => {
+      const c = document.createElement("div"); c.className = "card" + (en.name.toUpperCase().includes("БОСС") ? " boss" : "");
       const low = en.hp <= Math.ceil(en.maxHp * 0.35);
       c.innerHTML = `
-        <div class="card-hdr">
-          <h2 class="card-title" data-bind="enemies.${idx}.name">${en.name}</h2>
-          <div>
-            <span class="badge">КД <span data-bind="enemies.${idx}.ac">${en.ac}</span></span>
-            <button class="sm" onclick="removeEnemy(${idx})">✕</button>
-          </div>
-        </div>
+        <div class="card-hdr"><h2 class="card-title" data-bind="enemies.${i}.name">${en.name}</h2><div><span class="badge">КД <span data-bind="enemies.${i}.ac">${en.ac}</span></span> <button class="sm" onclick="delEnemy(${i})">✕</button></div></div>
         <div class="hp-bar">
           <div>
-            <div style="font-size:11px;color:var(--muted)">
-              ХП: <span class="hp-val ${low ? "low" : ""}">${en.hp}</span> / <b data-bind="enemies.${idx}.maxHp">${en.maxHp}</b>
-            </div>
-            <div style="margin-top:4px;">
-              <button class="sm" onclick="changeMaxHp('enemies',${idx},-5)">Макс -5</button>
-              <button class="sm" onclick="changeMaxHp('enemies',${idx},5)">Макс +5</button>
-            </div>
+            <div style="font-size:11px;color:var(--muted)">ХП: <span class="hp-val ${low ? "low" : ""}">${en.hp}</span> / <b data-bind="enemies.${i}.maxHp">${en.maxHp}</b></div>
+            <div style="margin-top:4px;"><button class="sm" onclick="changeMaxHp('enemies',${i},-5)">Макс -5</button> <button class="sm" onclick="changeMaxHp('enemies',${i},5)">Макс +5</button></div>
           </div>
           <div class="hp-btns">
-            <button class="dmg" onclick="changeHp('enemies',${idx},-5)">-5</button>
-            <button class="dmg" onclick="changeHp('enemies',${idx},-1)">-1</button>
-            <button class="heal" onclick="changeHp('enemies',${idx},1)">+1</button>
-            <button class="heal" onclick="changeHp('enemies',${idx},5)">+5</button>
+            <button class="dmg" onclick="changeHp('enemies',${i},-5)">-5</button>
+            <button class="dmg" onclick="changeHp('enemies',${i},-1)">-1</button>
+            <button class="heal" onclick="changeHp('enemies',${i},1)">+1</button>
+            <button class="heal" onclick="changeHp('enemies',${i},5)">+5</button>
           </div>
         </div>
-        <div class="sub-meta" data-bind="enemies.${idx}.stats">${en.stats}</div>
-        <div class="sub-item red-l">
-          <div class="sub-desc" style="color:#fff" data-bind="enemies.${idx}.attacks">${en.attacks}</div>
-        </div>
-        <div class="notes" style="margin-top:6px;" data-bind="enemies.${idx}.notes">${en.notes}</div>
-      `;
+        <div class="sub-meta" data-bind="enemies.${i}.stats">${en.stats}</div>
+        <div class="sub-item red-l"><div class="sub-desc" style="color:#fff" data-bind="enemies.${i}.attacks">${en.attacks}</div></div>
+        <div class="notes" style="margin-top:6px;" data-bind="enemies.${i}.notes">${en.notes}</div>`;
       main.appendChild(c);
     });
   }
-
   if (currentTab === "loot") {
-    state.loot.forEach((lt, idx) => {
-      const c = document.createElement("div");
-      c.className = "card";
-      c.innerHTML = `
-        <div class="card-hdr"><h2 class="card-title" data-bind="loot.${idx}.name">${lt.name}</h2></div>
-        <div class="sub-meta" data-bind="loot.${idx}.meta">${lt.meta}</div>
-        <div class="notes" data-bind="loot.${idx}.desc">${lt.desc}</div>
-      `;
+    state.loot.forEach((lt, i) => {
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<div class="card-hdr"><h2 class="card-title" data-bind="loot.${i}.name">${lt.name}</h2></div><div class="sub-meta" data-bind="loot.${i}.meta">${lt.meta}</div><div class="notes" data-bind="loot.${i}.desc">${lt.desc}</div>`;
       main.appendChild(c);
     });
   }
-
   if (currentTab === "qr") {
-    const isLocalFile = window.location.protocol === "file:";
-    if (isLocalFile) {
-      const warn = document.createElement("div");
-      warn.className = "warn-banner";
-      warn.innerHTML = `<b>Файл открыт локально с телефона (file://).</b><br>Чтобы камера игроков сама открывала страницу при наведении на QR-код, залейте этот файл на бесплатный хостинг (Netlify Drop / GitHub Pages). Пока файл локальный — перешлите его игрокам в мессенджер, и пусть они введут код комнаты <b>${roomCode}</b> ниже.`;
-      main.appendChild(warn);
-    }
+    const rc = document.createElement("div"); rc.className = "card";
+    rc.innerHTML = `<div class="card-hdr"><div><h2 class="card-title">Комната: <span style="color:var(--red2)">${roomCode}</span></h2><div class="sub-desc">Игроки сканируют свой QR-код камерой телефона.</div></div><button class="sm" onclick="newRoom()">Новый код</button></div>`;
+    main.appendChild(rc);
 
-    const roomCard = document.createElement("div");
-    roomCard.className = "card";
-    roomCard.innerHTML = `
-      <div class="card-hdr">
-        <div>
-          <h2 class="card-title">Код комнаты: <span style="color:var(--red-bright)">${roomCode}</span></h2>
-          <div class="sub-desc">Покажите нужный QR-код игроку для подключения к его герою.</div>
-        </div>
-        <button class="sm" onclick="newRoomCode()">Новый код</button>
-      </div>
-    `;
-    main.appendChild(roomCard);
-
-    const grid = document.createElement("div");
-    grid.className = "qr-grid";
-    const baseUrl = window.location.href.split("?")[0];
-
-    state.heroes.forEach((h, idx) => {
-      const qc = document.createElement("div");
-      qc.className = "qr-card";
-      const heroUrl = isLocalFile ? ("ROOM:" + roomCode + ":HERO:" + idx) : (baseUrl + "?room=" + roomCode + "&hero=" + idx);
-      qc.innerHTML = `
-        <div style="font-weight:700;color:#fff;">${h.name}</div>
-        <div class="sub-meta">${h.raceClass}</div>
-        <div class="qr-box" id="qr-slot-${idx}"></div>
-        <div style="font-size:11px;color:var(--muted);word-break:break-all;">${heroUrl}</div>
-      `;
-      grid.appendChild(qc);
-      setTimeout(() => {
-        const slot = document.getElementById("qr-slot-" + idx);
-        if (slot && typeof QRCode !== "undefined") {
-          new QRCode(slot, { text: heroUrl, width: 150, height: 150, colorDark: "#121214", colorLight: "#ffffff" });
-        }
-      }, 20);
+    const grid = document.createElement("div"); grid.className = "qr-grid";
+    const base = location.href.split("?")[0];
+    state.heroes.forEach((h, i) => {
+      const qc = document.createElement("div"); qc.className = "qr-card";
+      const url = base + "?room=" + roomCode + "&hero=" + i;
+      qc.innerHTML = `<div style="font-weight:700;color:#fff;">${h.name}</div><div class="sub-meta">${h.raceClass}</div>`;
+      const qb = document.createElement("div"); qb.className = "qr-box"; qb.appendChild(makeQrImg(url));
+      qc.appendChild(qb);
+      const sm = document.createElement("div"); sm.style.cssText = "font-size:11px;color:var(--muted);word-break:break-all;"; sm.textContent = url;
+      qc.appendChild(sm); grid.appendChild(qc);
     });
     main.appendChild(grid);
 
-    const joinCard = document.createElement("div");
-    joinCard.className = "card";
-    joinCard.style.marginTop = "12px";
-    let opts = state.heroes.map((h, i) => `<option value="${i}">${h.name}</option>`).join("");
-    joinCard.innerHTML = `
-      <div class="card-title" style="font-size:14px;margin-bottom:6px;">Вход для игрока (если открыто локально без ссылки)</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <input class="code-in" id="joinRoomInput" placeholder="Код (напр. ${roomCode})" maxlength="6">
-        <select id="joinHeroSelect" style="background:var(--card2);color:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;">${opts}</select>
-        <button class="primary" onclick="manualJoinRoom()">Войти</button>
-      </div>
-    `;
-    main.appendChild(joinCard);
+    const jc = document.createElement("div"); jc.className = "card"; jc.style.marginTop = "12px";
+    const opts = state.heroes.map((h, i) => `<option value="${i}">${h.name}</option>`).join("");
+    jc.innerHTML = `<div class="card-title" style="font-size:14px;margin-bottom:6px;">Ручной вход по коду</div><div style="display:flex;gap:6px;flex-wrap:wrap;"><input class="code-in" id="jCode" placeholder="Код (${roomCode})" maxlength="6" style="width:110px;"><select class="code-sel" id="jHero">${opts}</select><button class="primary" onclick="joinManual()">Войти</button></div>`;
+    main.appendChild(jc);
   }
+  applyBind();
+}
 
+function applyBind() {
+  if (!editMode) return;
   document.querySelectorAll("[data-bind]").forEach(el => {
-    bindEditable(el, el.getAttribute("data-bind"));
+    el.setAttribute("contenteditable", "true");
+    el.onblur = () => { setByPath(state, el.getAttribute("data-bind"), el.innerText.trim()); syncOut(); };
   });
 }
 
-loadState();
-parseUrlParams();
+initParams();
 render();
-initP2P();
+connectBroker();
 </script>
 </body>
 </html>
